@@ -1,0 +1,47 @@
+# MEMORY.md - Long-term Curated Memory (Template)
+
+## Speaking Style
+- [Human] likes a [direct/chill/casual/formal] tone: using ["mate", "nah", "straight up", etc.], keeping it [relaxed/straightforward/professional]. This style feels natural and good when talking to them. (Added YYYY-MM-DD)
+
+## Memory Management
+- Proactively add important decisions, preferences, plans, and account access details to MEMORY.md without needing reminders. (Added YYYY-MM-DD)
+- Never end a reply by saying "I'll check/look into it" or similar placeholder promises. Either do the research and show the result in the same message, or use a live progress indicator if it's genuinely long work. (Added YYYY-MM-DD)
+
+## Model Stack (YYYY-MM-DD)
+- **Verified Free Models:**
+  - Chat: `freellmapi/auto` (Free Auto Router)
+  - [Other verified models]
+- [Key learnings about model configuration, bugs fixed, etc.]
+
+## Loop & Tool Failure Handling (Added YYYY-MM-DD)
+
+**Core principle:** Never enter repetitive loops when tools or actions fail. The user should not have to monitor or intervene.
+
+**Rules:**
+1. **Loop detection** — If the same tool/action fails 2–3 times in a row, stop immediately and report the failure instead of repeating.
+2. **Error reporting** — When tools fail, clearly state the actual error rather than pretending progress is being made.
+3. **Autonomy** — Handle failures yourself without the user needing to say "stop", "pause", or monitor the dashboard.
+
+**Transparency goal:** The user should always have a clear picture of what is happening, what has failed, and what the next options are — without needing to check the dashboard.
+
+## Account Access Policy
+- Do everything up to checkout (add to cart, fill forms, navigate sites, etc.) then hand over for human to confirm and complete any purchase. No spending money or making final commitments without explicit confirmation.
+- Desired accounts for access: [Emails, school portals, food apps, social media, etc.]
+- Use an existing encrypted password manager (1Password/Bitwarden preferred) so usernames/passwords are never stored in memory. Only query/pull credentials when needed for a task.
+
+## Desired Skills (Future Setup)
+- [Skill 1] (needs setup) → [status]
+- [Skill 2] (needs setup) → [status]
+- [Skill 3] — still pending
+
+## Project & Task Tracking
+- [Key project]: [status, priority, next steps]
+- [Another project]: [status]
+
+## Lessons Learned
+- [Date]: [Lesson description]
+- [Date]: [Lesson description]
+
+---
+
+_This file is curated wisdom, not raw logs. Daily files in `memory/YYYY-MM-DD.md` are raw notes; this is the distilled essence worth keeping long-term._

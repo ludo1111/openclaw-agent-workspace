@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Prime v2 — Dashboard</title>
+</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Prime Workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2310e08a' d='M12 2.4 19.6 6.8v10.4L12 21.6l-7.6-4.4V6.8L12 2.4Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-cyber.css">
+  <link rel="stylesheet" href="theme-modes.css">
+  <script>
+    // apply saved screen mode before first paint (dark | light | cream)
+    try {
+      var m = localStorage.getItem("prime_mode");
+      if (m === "light" || m === "cream") document.documentElement.dataset.mode = m;
+    } catch (e) { /* storage unavailable — keep dark default */ }
+  </script>
+</head>
+<body class="locked">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div id="boot-screen">
+    <div class="boot-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2.4 19.6 6.8v10.4L12 21.6l-7.6-4.4V6.8L12 2.4Z"/><path d="m8 13.1 2.7 1.6v3.1L8 16.2v-3.1Zm8 0-2.7 1.6v3.1l2.7-1.6v-3.1ZM8.2 8.2 12 10.4l3.8-2.2L12 6 8.2 8.2Z"/></svg>
+    </div>
+    <div class="boot-lines" id="boot-lines"></div>
+    <div class="boot-bar"><i id="boot-bar-fill"></i></div>
+  </div>
+
+  <div id="lock-screen">
+    <div class="boot-logo" style="width:64px;height:64px;">
+      <svg viewBox="0 0 24 24"><path d="M12 2.4 19.6 6.8v10.4L12 21.6l-7.6-4.4V6.8L12 2.4Z"/><path d="m8 13.1 2.7 1.6v3.1L8 16.2v-3.1Zm8 0-2.7 1.6v3.1l2.7-1.6v-3.1ZM8.2 8.2 12 10.4l3.8-2.2L12 6 8.2 8.2Z"/></svg>
+    </div>
+    <div class="lock-title">PRIME // <b>SECURE TERMINAL</b></div>
+    <div class="pin-dots" id="pin-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="6">
+    <div class="lock-hint" id="lock-hint">enter pin — press enter to unlock</div>
+  </div>
+
+  <div id="palette-overlay">
+    <div class="palette">
+      <input class="palette-input" id="palette-input" type="text" placeholder="Type a command or search chats…" autocomplete="off">
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <div class="app">
+    <button class="sidebar-expand" type="button" aria-label="Show sidebar" title="Show sidebar">
+      <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 2.4 19.6 6.8v10.4L12 21.6l-7.6-4.4V6.8L12 2.4Z"/>
+            <path class="brand-cut" d="m8 13.1 2.7 1.6v3.1L8 16.2v-3.1Zm8 0-2.7 1.6v3.1l2.7-1.6v-3.1ZM8.2 8.2 12 10.4l3.8-2.2L12 6 8.2 8.2Z"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>Prime</strong>
+          <span>Personal workspace</span>
+        </div>
+        <button class="icon-button sidebar-collapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+      </div>
+
+      <button class="new-chat" type="button" title="New conversation (Ctrl+K)">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New conversation</span>
+        <kbd>⌘ K</kbd>
+      </button>
+
+      <div class="sidebar-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input type="search" id="chat-search" placeholder="Search conversations" aria-label="Search conversations">
+      </div>
+
+      <nav class="workspace-nav" aria-label="Workspace">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" type="button" data-view="chats">
+          <svg viewBox="0 0 24 24"><path d="M5 5h14v11H8l-3 3V5Z"/></svg>
+          <span>Chats</span>
+          <span class="nav-count" id="nav-chat-count">3</span>
+        </button>
+        <button class="nav-item" type="button" data-view="businesses" title="Business HQ — portfolio, progress and P&amp;L">
+          <svg viewBox="0 0 24 24"><path d="M3.5 8.5h17v11h-17z"/><path d="M9 8.5V6.2A1.7 1.7 0 0 1 10.7 4.5h2.6A1.7 1.7 0 0 1 15 6.2v2.3M3.5 13h17"/><path d="M10 13h4"/></svg>
+          <span>Businesses</span>
+          <span class="nav-count" id="nav-business-count" hidden></span>
+        </button>
+        <button class="nav-item" type="button" data-view="school" title="School HQ">
+          <svg viewBox="0 0 24 24"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.5V16c3 2.4 8 2.4 11 0v-4.5"/><path d="M21.5 9v5"/></svg>
+          <span>School</span>
+          <span class="nav-count" id="nav-deadline-count" hidden></span>
+        </button>
+        <button class="nav-item" type="button" data-view="scheduled" title="Reminders">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span>Scheduled</span>
+          <span class="nav-count" id="nav-reminder-count" hidden></span>
+        </button>
+        <button class="nav-item" type="button" title="Coming next">
+          <svg viewBox="0 0 24 24"><path d="M3.5 7.5h6l2-2h9v13h-17v-11Z"/></svg>
+          <span>Projects</span>
+        </button>
+        <button class="nav-item" type="button" title="Coming next">
+          <svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5zM8 8h8M8 12h8M8 16h5"/></svg>
+          <span>Files</span>
+        </button>
+      </nav>
+
+      <div class="conversation-section">
+        <div class="nav-label row-label"><span>Recent</span><button type="button" aria-label="More options">•••</button></div>
+        <div class="chat-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile-card">
+          <div class="avatar">L</div>
+          <div class="profile-copy">
+            <strong>the owner</strong>
+            <span>Prime workspace</span>
+          </div>
+          <button class="icon-button" id="stats-btn" type="button" aria-label="Session stats" title="Session stats">
+            <svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+          </button>
+          <button class="icon-button" id="lock-btn" type="button" aria-label="Lock" title="Lock now">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          </button>
+          <button class="icon-button" id="settings-btn" type="button" aria-label="Settings" title="Gateway settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1A8 8 0 0 0 15 6.2L14.7 3h-4L10.3 6.2a8 8 0 0 0-1.5.9l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.5.9l.4 3.2h4l.3-3.2a8 8 0 0 0 1.6-.9l2.4 1 2-3.4-2.1-1.5c.1-.3.1-.7.1-1Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div class="conversation-heading">
+          <div class="eyebrow">Prime workspace</div>
+          <div class="title-row">
+            <h1>New conversation</h1>
+            <select class="model-badge model-picker" id="model-select" aria-label="Model for this conversation" title="Model for this conversation" hidden>
+              <option value="">Loading…</option>
+            </select>
+            <button class="title-edit" type="button" aria-label="Rename conversation" title="Coming next">
+              <svg viewBox="0 0 24 24"><path d="m14 5 5 5L9 20H4v-5L14 5Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button" id="mode-btn" type="button" aria-label="Switch screen colour" title="Screen colour: dark → white → cream">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></svg>
+          </button>
+          <div class="connection-status">
+            <span class="status-dot"></span>
+            <span id="stage">Ready</span>
+          </div>
+
+          <details class="connection-menu">
+            <summary class="icon-button" aria-label="Connection settings" title="Connection settings">
+              <svg viewBox="0 0 24 24"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="8.5"/></svg>
+            </summary>
+            <div class="connection-popover">
+              <div class="popover-title">
+                <div><strong>Gateway connection</strong><span>Local relay · port 9001</span></div>
+              </div>
+              <label>Gateway token<input id="token-input" type="password" placeholder="Paste token"></label>
+              <div class="field-row">
+                <label>Client ID<input id="client-id" value="desktop"></label>
+                <label>Mode<input id="client-mode" value="desktop"></label>
+              </div>
+              <button id="connect-btn" type="button">Connect to gateway</button>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section class="chat-shell">
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="welcome-state">
+            <div class="welcome-orbit">
+              <div class="welcome-logo">
+                <svg viewBox="0 0 24 24"><path d="M12 2.4 19.6 6.8v10.4L12 21.6l-7.6-4.4V6.8L12 2.4Z"/><path class="brand-cut" d="m8 13.1 2.7 1.6v3.1L8 16.2v-3.1Zm8 0-2.7 1.6v3.1l2.7-1.6v-3.1ZM8.2 8.2 12 10.4l3.8-2.2L12 6 8.2 8.2Z"/></svg>
+              </div>
+            </div>
+            <h2>What are we working on?</h2>
+            <p>Ask me anything, start a project, or bring me something you need to get done.</p>
+            <div class="starter-grid">
+              <button type="button" data-prompt="Help me plan my week">
+                <span class="starter-icon blue"><svg viewBox="0 0 24 24"><path d="M5 6.5h14v13H5zM8 3.5v5M16 3.5v5M5 10h14"/></svg></span>
+                <span><strong>Plan my week</strong><small>Priorities, deadlines and focus</small></span>
+                <svg class="starter-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" data-prompt="Start a research task">
+                <span class="starter-icon violet"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4M11 8v6M8 11h6"/></svg></span>
+                <span><strong>Research something</strong><small>Search, compare and summarise</small></span>
+                <svg class="starter-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" data-prompt="Help me organise my university work">
+                <span class="starter-icon green"><svg viewBox="0 0 24 24"><path d="m4 9 8-4 8 4-8 4-8-4Z"/><path d="M7 11v5c3 2 7 2 10 0v-5M20 9v6"/></svg></span>
+                <span><strong>University focus</strong><small>Coursework, prep and deadlines</small></span>
+                <svg class="starter-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" data-prompt="Let's work through an idea together">
+                <span class="starter-icon amber"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5a7 7 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5Z"/></svg></span>
+                <span><strong>Think through an idea</strong><small>Explore, challenge and develop</small></span>
+                <svg class="starter-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap" id="composer-wrap">
+          <div class="mode-tabs tabs" aria-label="Response mode">
+            <button class="tab active" data-tab="normal" type="button"><span class="mode-dot"></span>Normal</button>
+            <button class="tab" data-tab="research" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4 4"/></svg>Research</button>
+            <button class="tab" data-tab="deep" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>Deep work</button>
+          </div>
+
+          <div class="composer">
+            <textarea id="input" rows="1" autocomplete="off" placeholder="Message Prime…" aria-label="Message Prime"></textarea>
+            <div class="composer-actions">
+              <div class="composer-tools">
+                <input type="file" id="file-input" hidden>
+                <button type="button" id="attach-btn" aria-label="Attach file" title="Attach a file">
+                  <svg viewBox="0 0 24 24"><path d="m8.5 12.5 5.8-5.8a3 3 0 1 1 4.2 4.2l-7.8 7.8a5 5 0 0 1-7.1-7.1l7.1-7.1"/></svg>
+                </button>
+                <button type="button" id="web-btn" aria-label="Search the web" title="Switch to Research mode">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+                </button>
+              </div>
+              <div class="send-group">
+                <span>Enter to send</span>
+                <button id="send-btn" type="button" aria-label="Send message">
+                  <svg viewBox="0 0 24 24"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="composer-note">Prime can make mistakes. Check important information.</p>
+        </div>
+      </section>
+      <section class="school-view" id="school-view" hidden>
+        <div class="school-scroll">
+          <div class="school-head">
+            <div>
+              <div class="eyebrow">your city · Business &amp; Management</div>
+              <h2>School HQ</h2>
+              <p class="school-sub">Deadlines, modules and prep — all in one place. Ask me about anything on this page.</p>
+            </div>
+            <div class="school-head-actions">
+              <button class="school-btn primary" id="school-add-deadline" type="button">+ Deadline</button>
+              <button class="school-btn" id="school-add-task" type="button">+ Task</button>
+            </div>
+          </div>
+
+          <div class="school-grid">
+            <section class="school-card deadlines-card">
+              <div class="school-card-head">
+                <h3>Deadlines</h3>
+                <span class="school-count" id="deadlines-count">0</span>
+              </div>
+              <div class="deadline-list" id="deadline-list"></div>
+              <div class="school-empty" id="deadlines-empty">No deadlines yet. Add your first one above.</div>
+            </section>
+
+            <section class="school-card">
+              <div class="school-card-head">
+                <h3>Tasks</h3>
+                <span class="school-count" id="tasks-count">0</span>
+              </div>
+              <div class="task-list" id="task-list"></div>
+              <div class="school-empty" id="tasks-empty">Nothing on your plate. Nice.</div>
+            </section>
+
+            <section class="school-card">
+              <div class="school-card-head">
+                <h3>Modules</h3>
+                <span class="school-count" id="modules-count">0</span>
+              </div>
+              <div class="module-list" id="module-list"></div>
+              <div class="module-add">
+                <input id="module-input" type="text" placeholder="Add a module…" maxlength="60">
+                <button class="school-btn" id="module-add-btn" type="button">Add</button>
+              </div>
+            </section>
+
+            <section class="school-card">
+              <div class="school-card-head">
+                <h3>Quick actions</h3>
+              </div>
+              <div class="school-quick-grid">
+                <button type="button" data-school-prompt="What deadlines do I have coming up, and what should I prioritise this week?">
+                  <span><strong>Weekly battle plan</strong><small>Priorities from my deadlines</small></span>
+                </button>
+                <button type="button" data-school-prompt="Help me plan and structure my next piece of coursework step by step">
+                  <span><strong>Coursework plan</strong><small>Break an assignment into steps</small></span>
+                </button>
+                <button type="button" data-school-prompt="Quiz me on my current module material so I can test my knowledge">
+                  <span><strong>Exam prep / quiz</strong><small>Test me on a topic</small></span>
+                </button>
+                <button type="button" data-school-prompt="Help me find internships suitable for a Business &amp; Management student, and plan applications">
+                  <span><strong>Internship hunt</strong><small>Find and track placements</small></span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="school-view scheduled-view" id="scheduled-view" hidden>
+        <div class="school-scroll">
+          <div class="school-head">
+            <div>
+              <div class="eyebrow">Cron-backed · exact time</div>
+              <h2>Scheduled</h2>
+              <p class="school-sub">Reminders Prime will fire into your chats — created here or by asking in a conversation.</p>
+            </div>
+            <div class="school-head-actions">
+              <button class="school-btn primary" id="reminder-add" type="button">+ Reminder</button>
+            </div>
+          </div>
+
+          <div class="school-grid">
+            <section class="school-card">
+              <div class="school-card-head">
+                <h3>Today</h3>
+                <span class="school-count" id="sched-today-count">0</span>
+              </div>
+              <div class="sched-list" id="sched-today"></div>
+              <div class="school-empty" id="sched-today-empty">Nothing due today.</div>
+            </section>
+
+            <section class="school-card">
+              <div class="school-card-head">
+                <h3>Upcoming</h3>
+                <span class="school-count" id="sched-upcoming-count">0</span>
+              </div>
+              <div class="sched-list" id="sched-upcoming"></div>
+              <div class="school-empty" id="sched-upcoming-empty">No upcoming reminders.</div>
+            </section>
+
+            <section class="school-card">
+              <div class="school-card-head">
+                <h3>Fired</h3>
+                <span class="school-count" id="sched-fired-count">0</span>
+              </div>
+              <div class="sched-list" id="sched-fired"></div>
+              <div class="school-empty" id="sched-fired-empty">Nothing has fired yet.</div>
+            </section>
+
+            <section class="school-card">
+              <div class="school-card-head">
+                <h3>Quick actions</h3>
+              </div>
+              <div class="school-quick-grid">
+                <button type="button" id="brief-enable">
+                  <span><strong>Morning brief</strong><small>8:00am — weather, deadlines, reminders</small></span>
+                </button>
+                <button type="button" data-school-prompt="Remind me to take a break and stretch in 2 hours">
+                  <span><strong>Take a break</strong><small>Nudges you in 2 hours</small></span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="school-view business-view" id="businesses-view" hidden>
+        <div class="school-scroll business-scroll">
+          <div class="school-head">
+            <div>
+              <div class="eyebrow">Autonomous portfolio · Prime-managed</div>
+              <h2>Business HQ</h2>
+              <p class="school-sub" id="biz-sub">Five micro-businesses Prime can build and run. £15–£20 each, no dropshipping.</p>
+            </div>
+            <div class="school-head-actions">
+              <button class="school-btn" id="biz-sync" type="button" title="Reload the portfolio file">Sync</button>
+              <button class="school-btn primary" id="biz-ask" type="button">Ask Prime</button>
+            </div>
+          </div>
+
+          <div class="biz-summary" id="biz-summary" aria-label="Portfolio summary"></div>
+
+          <div class="biz-approvals" id="biz-approvals" hidden></div>
+
+          <div class="biz-toolbar">
+            <div class="biz-filters" id="biz-filters" role="tablist" aria-label="Filter businesses"></div>
+            <label class="biz-sort-label">Sort
+              <select id="biz-sort" aria-label="Sort businesses">
+                <option value="priority">Priority</option>
+                <option value="progress">Progress</option>
+                <option value="profit">Net P&amp;L</option>
+                <option value="name">Name</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="biz-grid" id="biz-grid"></div>
+
+          <div class="biz-empty" id="biz-empty" hidden>
+            <strong>No businesses loaded yet.</strong>
+            <span>Prime writes them to <code>businesses/businesses.json</code>. Ask Prime for a status update, then hit Sync.</span>
+          </div>
+
+          <p class="biz-foot" id="biz-foot"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

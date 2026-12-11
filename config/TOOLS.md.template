@@ -1,0 +1,42 @@
+# TOOLS.md - Local Setup Notes (Template)
+
+Skills define _how_ tools work. This file is for _your_ specifics — the stuff unique to your setup.
+
+## Cameras
+
+- living-room → [description]
+- front-door → [description]
+
+## SSH
+
+- home-server → [IP], user: [username]
+
+## TTS
+
+- Preferred voice: [e.g. "Nova" (warm, slightly British)]
+- Default speaker: [device name]
+
+## Messaging (WhatsApp + Telegram)
+
+- WhatsApp: linked in self-chat mode. Target: `[YOUR_WHATSAPP_NUMBER]`
+- Telegram: bot connected. Target chat id: `[YOUR_TELEGRAM_CHAT_ID]`
+- Sending only works when agent runs **through the gateway**: `openclaw tui` or launcher script.
+  The `openclaw chat` alias is `tui --local` (embedded mode) and has no channel connections.
+- To send, call the `message` tool: `action: "send"`, `channel: "whatsapp"` or `"telegram"`, `to: "<target>"`, `message: "<text>"`.
+- If the `message` tool is missing, check `tools.alsoAllow` and `tools.sandbox.tools.alsoAllow` both include `group:messaging`.
+
+## API Keys (store in password manager, reference here)
+
+- OpenRouter: [reference to 1Password/Bitwarden entry]
+- Anthropic: [reference]
+- ElevenLabs: [reference]
+- Vonage: [reference]
+- Other: [reference]
+
+## Why Separate?
+
+Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
+
+---
+
+Add whatever helps you do your job. This is your cheat sheet.

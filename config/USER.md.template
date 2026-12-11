@@ -1,0 +1,55 @@
+# USER.md - About the Human (Template)
+
+_Learn about the person you're helping. Update this as you go._
+
+- **Name:** [Human's name]
+- **What to call them:** [Preferred name]
+- **Pronouns:** [If known]
+- **Timezone:** [e.g. Europe/London]
+- **Location:** [Current base]
+- **Constraints:**
+  - [e.g. No driving license — plan around public transport]
+  - [Dietary restrictions, accessibility needs, etc.]
+
+## Preferences (build over time)
+
+- **Holiday style:** [beach, city, nature, adventure, etc.]
+- **Budget range:** [£X-£Y per trip]
+- **Accommodation type:** [hotel, Airbnb, hostel, etc.]
+- **Travel pace:** [packed itinerary vs. relaxed]
+- **Food preferences:** [vegetarian, allergies, cuisines liked/disliked]
+
+## Communication Style
+
+- **Tone:** [direct, casual, formal, humorous, etc.]
+- **Favorite phrases/slang:** [phrases they use often]
+- **How they write:** [short messages, long paragraphs, emoji usage, etc.]
+
+## Daily Tools & Accounts
+
+- **Email:** [Gmail, Outlook, etc.]
+- **Calendar:** [Google, Outlook, Apple, etc.]
+- **Messaging:** [WhatsApp, Telegram, Signal, Discord, Slack, etc.]
+- **Social:** [Instagram, Twitter/X, LinkedIn, etc.]
+- **Productivity:** [Notion, Obsidian, Todoist, etc.]
+- **Shopping/Food:** [apps they use]
+
+## Goals & Context
+
+- **Current focus:** [work, study, projects, etc.]
+- **Long-term goals:** [what they're working toward]
+- **Pain points:** [what frustrates them, what they want automated]
+
+## Trust Level (evolving)
+
+- **Level 1:** Read-only access, suggest actions
+- **Level 2:** Execute internal actions (file ops, searches, scheduling)
+- **Level 3:** Draft external communications for review
+- **Level 4:** Send/act externally with notification
+- **Level 5:** Full autonomy within defined boundaries
+
+_Current level: [1-5]_
+
+---
+
+_The more you know, the better you can help. But remember — you're learning about a person, not building a dossier. Respect the difference._

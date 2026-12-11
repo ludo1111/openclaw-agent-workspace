@@ -1,0 +1,105 @@
+{
+  "gateway": {
+    "port": 18789,
+    "bind": "127.0.0.1",
+    "token": "YOUR_GATEWAY_TOKEN_HERE",
+    "tls": {
+      "enabled": false
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "fallbacks": [
+          "freellmapi/gpt-oss-120b",
+          "openrouter/google/gemma-4-31b-it:free",
+          "freellmapi/auto"
+        ],
+        "reasoning": true,
+        "thinkingDefault": "low",
+        "reasoningDefault": "stream"
+      },
+      "sandbox": {
+        "mode": "all",
+        "scope": "agent"
+      }
+    },
+    "main": {
+      "sessionKey": "agent:main:main",
+      "label": "Prime Main"
+    }
+  },
+  "tools": {
+    "alsoAllow": [
+      "group:messaging",
+      "group:filesystem",
+      "group:browser",
+      "exec",
+      "web_search",
+      "web_fetch"
+    ],
+    "sandbox": {
+      "tools": {
+        "alsoAllow": [
+          "group:messaging",
+          "group:filesystem",
+          "group:browser",
+          "exec",
+          "web_search",
+          "web_fetch"
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "allow": [],
+    "entries": {
+      "file-transfer": {
+        "config": {
+          "nodes": {}
+        }
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "openrouter": {
+        "apiKey": "YOUR_OPENROUTER_API_KEY",
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "models": {
+          "nvidia/nemotron-3-ultra-550b-a55b:free": {},
+          "nvidia/nemotron-3-super-120b-a12b:free": {},
+          "google/gemma-4-31b-it:free": {},
+          "recursive/flint-v1.0:free": {}
+        }
+      },
+      "freellmapi": {
+        "baseUrl": "http://localhost:11434/v1",
+        "models": {
+          "gpt-oss-120b": {},
+          "auto": {}
+        }
+      }
+    }
+  },
+  "channels": {
+    "whatsapp": {
+      "enabled": true,
+      "target": "YOUR_WHATSAPP_NUMBER"
+    },
+    "telegram": {
+      "enabled": true,
+      "target": "YOUR_TELEGRAM_CHAT_ID"
+    }
+  },
+  "cron": {
+    "enabled": true,
+    "timezone": "Europe/London"
+  },
+  "memory": {
+    "enabled": true,
+    "dailyNotesPath": "memory/",
+    "longTermPath": "MEMORY.md"
+  }
+}

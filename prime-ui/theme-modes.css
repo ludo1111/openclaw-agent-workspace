@@ -1,0 +1,266 @@
+/* ============================================================
+   PRIME // SCREEN MODES — dark (default), light, cream
+   Loaded AFTER theme-cyber.css. Switched via html[data-mode],
+   applied before boot (localStorage.prime_mode) and live from
+   the header toggle / command palette. Accent colour is left to
+   the existing accent system (prime_accent), so modes only
+   change surface + ink.
+   ============================================================ */
+
+/* ---------- WHITE ---------- */
+html[data-mode="light"] {
+  --bg: #eef0f5;
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-solid: #ffffff;
+  --panel-raised: #f7f8fc;
+  --surface: #f1f3f9;
+  --surface-hover: #e7eaf3;
+  --border: rgba(20, 24, 40, 0.10);
+  --border-strong: rgba(20, 24, 40, 0.16);
+  --text: #171a24;
+  --muted: #5d6478;
+  --muted-strong: #454b60;
+  --accent-soft: rgb(var(--accent-rgb) / 0.10);
+  --shadow: 0 20px 70px rgba(30, 40, 70, 0.12);
+
+  /* neutralise the cyber darks */
+  --cyber-bg: #eef0f5;
+  --cyber-bg-2: #e3e6ee;
+  --cyber-text: #171a24;
+  --cyber-muted: #5d6478;
+  --cyber-border: rgb(var(--accent-rgb) / 0.25);
+  --cyber-border-soft: rgba(20, 24, 40, 0.08);
+  --cyber-glow: 0 0 0 transparent;
+  --cyber-accent-dim: rgb(var(--accent-rgb) / 0.08);
+}
+
+html[data-mode="light"] body {
+  background:
+    radial-gradient(1100px 500px at 15% -10%, rgb(var(--accent-rgb) / 0.05), transparent 60%),
+    radial-gradient(900px 500px at 90% 110%, rgb(var(--accent-rgb) / 0.04), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  letter-spacing: normal;
+}
+
+html[data-mode="light"] body::before,
+html[data-mode="light"] body::after { opacity: 0; }
+
+html[data-mode="light"] .ambient { opacity: 0.10; }
+
+/* ---------- CREAM ---------- */
+html[data-mode="cream"] {
+  --bg: #f4eddd;
+  --panel: rgba(255, 252, 243, 0.94);
+  --panel-solid: #fffcf3;
+  --panel-raised: #f9f3e4;
+  --surface: #f4edda;
+  --surface-hover: #ede4cd;
+  --border: rgba(88, 70, 35, 0.14);
+  --border-strong: rgba(88, 70, 35, 0.22);
+  --text: #32291a;
+  --muted: #7d6f52;
+  --muted-strong: #5f5340;
+  --accent-soft: rgb(var(--accent-rgb) / 0.10);
+  --shadow: 0 20px 70px rgba(96, 78, 40, 0.14);
+
+  --cyber-bg: #f4eddd;
+  --cyber-bg-2: #ece2cc;
+  --cyber-text: #32291a;
+  --cyber-muted: #7d6f52;
+  --cyber-border: rgba(88, 70, 35, 0.25);
+  --cyber-border-soft: rgba(88, 70, 35, 0.10);
+  --cyber-glow: 0 0 0 transparent;
+  --cyber-accent-dim: rgb(var(--accent-rgb) / 0.08);
+}
+
+html[data-mode="cream"] body {
+  background:
+    radial-gradient(1100px 500px at 15% -10%, rgb(var(--accent-rgb) / 0.05), transparent 60%),
+    radial-gradient(900px 500px at 90% 110%, rgb(var(--accent-rgb) / 0.04), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  letter-spacing: normal;
+}
+
+html[data-mode="cream"] body::before,
+html[data-mode="cream"] body::after { opacity: 0; }
+
+html[data-mode="cream"] .ambient { opacity: 0.08; }
+
+/* ---------- shared light-mode fixes ---------- */
+html[data-mode="light"] #boot-screen,
+html[data-mode="cream"] #boot-screen,
+html[data-mode="light"] #lock-screen,
+html[data-mode="cream"] #lock-screen {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-mode="light"] ::selection,
+html[data-mode="cream"] ::selection { background: rgb(var(--accent-rgb) / 0.25); }
+
+html[data-mode="light"] .md-code,
+html[data-mode="cream"] .md-code {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* any element that hard-codes near-black ink or paper flips with the mode */
+html[data-mode="light"] .message.agent .md-code,
+html[data-mode="cream"] .message.agent .md-code { background: var(--surface); }
+
+/* ============================================================
+   COMPONENT LAYER — theme-cyber.css paints most chrome with
+   hardcoded dark rgba; map every structural surface onto mode
+   tokens. One block serves both light and cream via vars.
+   ============================================================ */
+
+/* chrome surfaces */
+html[data-mode="light"] .sidebar,
+html[data-mode="cream"] .sidebar { background: var(--panel); }
+
+/* .main hardcodes #0b0e14 in style.css */
+html[data-mode="light"] .main,
+html[data-mode="cream"] .main {
+  background:
+    radial-gradient(circle at 50% 4%, rgb(var(--accent-rgb) / 0.06), transparent 31%),
+    var(--bg);
+}
+
+html[data-mode="light"] #project-select,
+html[data-mode="cream"] #project-select { background: var(--surface); color: var(--text); }
+
+html[data-mode="light"] .header,
+html[data-mode="cream"] .header { background: var(--panel); }
+
+html[data-mode="light"] .title-row h1,
+html[data-mode="cream"] .title-row h1,
+html[data-mode="light"] .welcome-state h2,
+html[data-mode="cream"] .welcome-state h2,
+html[data-mode="light"] .starter-grid strong,
+html[data-mode="cream"] .starter-grid strong,
+html[data-mode="light"] .school-quick-grid strong,
+html[data-mode="cream"] .school-quick-grid strong { color: var(--text); }
+
+html[data-mode="light"] .message.user,
+html[data-mode="cream"] .message.user { color: var(--text); }
+
+html[data-mode="light"] .message.agent,
+html[data-mode="cream"] .message.agent { background: var(--panel-raised); }
+
+html[data-mode="light"] .md-code,
+html[data-mode="cream"] .md-code { background: var(--surface); color: var(--text); border-color: var(--border); }
+
+/* sidebar bits */
+html[data-mode="light"] .new-chat kbd,
+html[data-mode="cream"] .new-chat kbd,
+html[data-mode="light"] .nav-count,
+html[data-mode="cream"] .nav-count,
+html[data-mode="light"] .school-count,
+html[data-mode="cream"] .school-count { background: var(--surface-hover); color: var(--muted); }
+
+html[data-mode="light"] .sidebar-search input,
+html[data-mode="cream"] .sidebar-search input { background: var(--surface); color: var(--text); }
+
+/* cards, panels, widgets */
+html[data-mode="light"] .widget-card,
+html[data-mode="cream"] .widget-card { background: var(--panel-solid); box-shadow: 0 4px 24px rgba(40, 40, 60, 0.08); }
+
+html[data-mode="light"] .starter-grid button,
+html[data-mode="cream"] .starter-grid button { background: var(--panel-raised); }
+
+html[data-mode="light"] .composer,
+html[data-mode="cream"] .composer { background: var(--panel-solid); }
+
+html[data-mode="light"] .school-card,
+html[data-mode="cream"] .school-card { background: var(--panel-raised); }
+
+html[data-mode="light"] .deadline-item,
+html[data-mode="cream"] .deadline-item,
+html[data-mode="light"] .task-item,
+html[data-mode="cream"] .task-item,
+html[data-mode="light"] .module-item,
+html[data-mode="cream"] .module-item,
+html[data-mode="light"] .school-quick-grid button,
+html[data-mode="cream"] .school-quick-grid button { background: var(--surface); }
+
+/* overlays, modals, popovers, palette, toast */
+html[data-mode="light"] .overlay,
+html[data-mode="cream"] .overlay { background: rgba(40, 44, 60, 0.35); }
+html[data-mode="cream"] .overlay { background: rgba(88, 70, 35, 0.22); }
+
+html[data-mode="light"] .modal,
+html[data-mode="cream"] .modal,
+html[data-mode="light"] .palette,
+html[data-mode="cream"] .palette,
+html[data-mode="light"] .connection-popover,
+html[data-mode="cream"] .connection-popover { background: var(--panel-solid); box-shadow: 0 24px 80px rgba(30, 34, 50, 0.25); }
+
+html[data-mode="light"] .modal input,
+html[data-mode="cream"] .modal input,
+html[data-mode="light"] .modal select,
+html[data-mode="cream"] .modal select,
+html[data-mode="light"] .modal-field input,
+html[data-mode="cream"] .modal-field input,
+html[data-mode="light"] .connection-popover input,
+html[data-mode="cream"] .connection-popover input { background: var(--surface); color: var(--text); }
+
+html[data-mode="light"] .toast,
+html[data-mode="cream"] .toast { background: var(--panel-solid); }
+
+html[data-mode="light"] #palette-overlay,
+html[data-mode="cream"] #palette-overlay { background: rgba(40, 44, 60, 0.35); }
+
+/* scrollbars stay subtle */
+html[data-mode="light"] *::-webkit-scrollbar-thumb,
+html[data-mode="cream"] *::-webkit-scrollbar-thumb { background: rgba(60, 70, 90, 0.25); }
+
+/* lock screen text */
+html[data-mode="light"] .lock-title,
+html[data-mode="cream"] .lock-title { color: var(--text); }
+/* Business HQ - light and cream surfaces */
+html[data-mode="light"] .biz-card,
+html[data-mode="cream"] .biz-card,
+html[data-mode="light"] .biz-stat,
+html[data-mode="cream"] .biz-stat,
+html[data-mode="light"] .biz-fact,
+html[data-mode="cream"] .biz-fact {
+  background: var(--panel-raised);
+}
+
+html[data-mode="light"] .biz-card[open],
+html[data-mode="cream"] .biz-card[open] {
+  background: color-mix(in srgb, var(--accent) 6%, var(--panel-raised));
+}
+
+html[data-mode="light"] .biz-sort-label select,
+html[data-mode="cream"] .biz-sort-label select,
+html[data-mode="light"] .biz-btn,
+html[data-mode="cream"] .biz-btn {
+  background: var(--panel-solid);
+}
+
+html[data-mode="light"] .biz-progress,
+html[data-mode="cream"] .biz-progress,
+html[data-mode="light"] .biz-kpi .bar,
+html[data-mode="cream"] .biz-kpi .bar {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+/* Business HQ - approval buttons need a darker ink on light surfaces */
+html[data-mode="light"] .biz-approval button,
+html[data-mode="cream"] .biz-approval button {
+  color: #8a4b00;
+  border-color: rgba(160, 96, 0, 0.4);
+  background: rgba(255, 177, 94, 0.22);
+}
+
+html[data-mode="light"] .biz-approval button:hover,
+html[data-mode="cream"] .biz-approval button:hover {
+  background: rgba(255, 177, 94, 0.34);
+}
+
+html[data-mode="light"] .biz-approvals h3,
+html[data-mode="cream"] .biz-approvals h3 { color: #8a4b00; }

@@ -1,0 +1,35 @@
+# Environment and secrets (never commit real values)
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Logs and runtime state
+*.log
+logs/
+work/queue/
+work/done/
+*.pid
+*.lock
+
+# Browser/pairing state
+prime-ui/prime-ui-device.json
+browser-profile/
+chrome-debug-profile/
+
+# Personal data (this repo is a showcase)
+memory/
+transcripts/
+school-data.json
+*.docx
+*.pptx
+*.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
